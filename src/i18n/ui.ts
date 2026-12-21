@@ -37,6 +37,7 @@ export const ui = {
       location: 'Location',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
+    backToTop: 'Back to top',
     centreName: 'Capel Curig Community Centre',
     footer: {
       copyright: 'Copyright',
@@ -54,6 +55,7 @@ export const ui = {
       location: 'Lleoliad',
       agm: 'CCB',
     } satisfies Record<PageKey, string>,
+    backToTop: "Yn ôl i'r brig",
     centreName: 'Canolfan Gymunedol Capel Curig',
     footer: {
       copyright: 'Hawlfraint',

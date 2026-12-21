@@ -3,6 +3,7 @@ import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteMenu from '../components/SiteMenu.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import BackToTop from '../components/BackToTop.astro';
 import { langs, pagePath, type Lang, type PageKey } from '../i18n/ui';
 
 interface Props {
@@ -39,6 +40,7 @@ const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
       <slot />
     </main>
     {page && <SiteFooter lang={lang} />}
+    {page && <BackToTop lang={lang} />}
     <script>
       // Open links marked data-lightbox in a native <dialog> instead of a new tab.
       let lightbox: HTMLDialogElement | undefined;
