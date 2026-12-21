@@ -20,11 +20,11 @@ Every page exists in both languages. English lives at the root and Welsh under `
 | Page | English | Welsh |
 |---|---|---|
 | Home | `/` | `/cy/` |
-| Funding | `/funding/` | `/cy/funding/` |
 | Facilities | `/facilities/` | `/cy/facilities/` |
 | Booking | `/bookings/` | `/cy/bookings/` |
 | Location | `/location/` | `/cy/location/` |
 | Capel Curig | `/capel/` | `/cy/capel/` |
+| Funding | `/funding/` | `/cy/funding/` |
 | AGMs | `/agm/` | `/cy/agm/` |
 
 One route file generates all 14 pages, and one layout supplies everything they share. Only the body of each page is written per language.

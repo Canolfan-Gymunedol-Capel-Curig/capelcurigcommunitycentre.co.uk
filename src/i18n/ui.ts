@@ -4,11 +4,11 @@ export type Lang = (typeof langs)[number];
 /** Pages that appear in the side menu, in menu order. */
 export const menuPages = [
   'index',
-  'funding',
   'facilities',
   'bookings',
   'location',
   'capel',
+  'funding',
   'agm',
 ] as const;
 export type PageKey = (typeof menuPages)[number];
