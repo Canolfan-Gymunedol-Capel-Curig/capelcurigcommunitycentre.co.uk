@@ -1,18 +1,35 @@
 ---
 import DonateButton from './DonateButton.astro';
-import { address, pagePath, ui, type Lang } from '../i18n/ui';
+import { address, langs, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  /** Menu page this belongs to; the language switch links to it in the other language. Omit on the 404 page. */
+  page?: PageKey;
   /** Omit the address and donate button (used by the 404 page). */
   minimal?: boolean;
 }
-const { lang, minimal = false } = Astro.props;
+const { lang, page, minimal = false } = Astro.props;
 const t = ui[lang];
 ---
 
 <header id="header">
   <div class="header-inner">
+    {
+      page && (
+        <div class="lang-switch">
+          {langs.map((l) =>
+            l === lang ? (
+              <span lang={l} aria-current="true">{ui[l].code}</span>
+            ) : (
+              <a href={pagePath(l, page)} lang={l} hreflang={l} title={ui[l].name} aria-label={ui[l].name}>
+                {ui[l].code}
+              </a>
+            )
+          )}
+        </div>
+      )
+    }
     <a class="brand" href={pagePath(lang, 'index')}>
       <span class="brand-line" lang="cy">Canolfan Gymunedol</span>
       <span class="brand-name">Capel Curig</span>

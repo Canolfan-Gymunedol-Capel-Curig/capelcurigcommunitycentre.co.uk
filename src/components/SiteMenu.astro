@@ -1,5 +1,5 @@
 ---
-import { langs, menuPages, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
+import { menuPages, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -19,18 +19,5 @@ const { lang, page } = Astro.props;
         </li>
       ))
     }
-    <li class="menu-end lang-switch">
-      {
-        langs.map((l) =>
-          l === lang ? (
-            <span lang={l} aria-current="true">{ui[l].code}</span>
-          ) : (
-            <a href={pagePath(l, page)} lang={l} hreflang={l} title={ui[l].name} aria-label={ui[l].name}>
-              {ui[l].code}
-            </a>
-          )
-        )
-      }
-    </li>
   </ul>
 </nav>

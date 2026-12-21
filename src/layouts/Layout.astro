@@ -34,7 +34,7 @@ const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
     }
   </head>
   <body>
-    <SiteHeader lang={lang} minimal={!page} />
+    <SiteHeader lang={lang} page={page} minimal={!page} />
     {page && <SiteMenu lang={lang} page={page} />}
     <main id="content">
       <slot />

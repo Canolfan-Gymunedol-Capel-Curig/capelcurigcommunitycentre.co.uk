@@ -74,7 +74,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Header: full-width band with the centre name, quick links, address and donate button. */
+/* Header: full-width band with the centre name, language switch, address and donate button. */
 #header {
   color: #fff;
   background:
@@ -92,9 +92,49 @@ a:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem 3rem;
+  --header-pad: clamp(1.5rem, 4vw, 2.5rem);
+  position: relative;
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter);
+  padding: var(--header-pad) var(--gutter);
+}
+
+/* EN / CY switch: top right of the title band at every width, level with the title's first line. */
+.lang-switch {
+  position: absolute;
+  top: var(--header-pad);
+  right: var(--gutter);
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang-switch a,
+.lang-switch a:visited,
+.lang-switch span {
+  padding: 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+}
+
+.lang-switch span {
+  color: var(--title-bg);
+  background: #fff;
+}
+
+.lang-switch a,
+.lang-switch a:visited {
+  color: #fff;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.lang-switch a:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #fff;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .brand,
@@ -173,8 +213,12 @@ a:hover {
 
 /* Menu */
 #menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--side);
   border-bottom: 3px solid var(--side-edge);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 #menu :focus-visible {
@@ -183,11 +227,12 @@ a:hover {
 }
 
 #menu ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 calc(var(--gutter) - 1rem);
+  padding: 0 calc(var(--gutter) - 0.6rem);
   list-style: none;
 }
 
@@ -195,9 +240,10 @@ a:hover {
 #menu a:visited {
   display: block;
   white-space: nowrap;
-  padding: 0 1rem;
+  padding: 0 0.6rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  line-height: 2.75rem;
+  line-height: 2.25rem;
   color: #fff;
   text-decoration: none;
 }
@@ -211,37 +257,6 @@ a:hover {
 #menu a[aria-current='page'] {
   background: var(--menu-active-bg);
   box-shadow: inset 0 -3px 0 #fff;
-}
-
-#menu .lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0 0.5rem;
-}
-
-#menu .lang-switch a,
-#menu .lang-switch a:visited,
-#menu .lang-switch span {
-  padding: 0 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.75rem;
-  letter-spacing: 0.08em;
-  border-radius: 999px;
-}
-
-#menu .lang-switch span {
-  color: var(--side);
-  background: #fff;
-}
-
-#menu .lang-switch a {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-}
-
-#menu .lang-switch a:hover {
-  box-shadow: inset 0 0 0 1px #fff;
 }
 
 /* Content */
@@ -578,10 +593,38 @@ a[data-lightbox] {
   opacity: 0.9;
 }
 
+/* Very narrow phones: slimmer language switch and a little more room under it, so it clears the title. */
+@media (max-width: 359px) {
+  .brand-line:first-child {
+    margin-bottom: 1.5rem;
+  }
+
+  .lang-switch a,
+  .lang-switch a:visited,
+  .lang-switch span {
+    padding: 0 0.5rem;
+  }
+}
+
+/* Narrow phones: tighter menu so the five links stay on one row. */
+@media (max-width: 389px) {
+  #menu ul {
+    padding: 0 calc(var(--gutter) - 0.4rem);
+  }
+
+  #menu a,
+  #menu a:visited {
+    padding: 0 0.4rem;
+    font-size: 0.875rem;
+  }
+}
+
 /* Tablet and up: two content columns, address and donate button right-aligned. */
 @media (min-width: 760px) {
   .header-meta {
     width: auto;
+    /* Clear the language switch, which sits at the top right. */
+    padding-top: 2.5rem;
   }
 
   #content,
@@ -609,26 +652,16 @@ a[data-lightbox] {
   }
 }
 
-/* Desktop: one menu row that stays visible while scrolling. */
+/* Desktop: roomier menu. */
 @media (min-width: 1000px) {
-  #menu {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
-
   #menu ul {
-    display: flex;
-    align-items: stretch;
+    padding: 0 calc(var(--gutter) - 1rem);
   }
 
   #menu a,
   #menu a:visited {
+    padding: 0 1rem;
+    font-size: 1rem;
     line-height: 3rem;
-  }
-
-  #menu .menu-end {
-    margin-left: auto;
   }
 }

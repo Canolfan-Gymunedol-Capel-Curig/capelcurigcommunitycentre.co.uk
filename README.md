@@ -44,8 +44,8 @@ One route file generates all 10 pages, and one layout supplies everything they s
     ├── layouts/
     │   └── Layout.astro    <html>, <head>, header, menu, footer
     ├── components/
-    │   ├── SiteHeader.astro  Title band, address block, donate button
-    │   ├── SiteMenu.astro    Menu bar and EN / CY language switch
+    │   ├── SiteHeader.astro  Title band, EN / CY language switch, address block, donate button
+    │   ├── SiteMenu.astro    Menu bar
     │   ├── BackToTop.astro   Floating back-to-top button, shown once the header scrolls out of view
     │   ├── SiteFooter.astro  Footer: details, page links, copyright, company and charity numbers
     │   └── DonateButton.astro  PayPal donate button
