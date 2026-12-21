@@ -20,7 +20,7 @@ const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=800" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {!page && <meta name="robots" content="noindex" />}
@@ -32,30 +32,21 @@ const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
         ))
     }
   </head>
-  <body data-page={page ?? 'index'}>
-    <div id="wrapper">
-      <div id="middle-wrapper">
-        <div id="middle">
-          <div id="middle-content">
-            <slot />
-            <div class="clear"></div>
+  <body data-page={page}>
+    <SiteHeader lang={lang} minimal={!page} />
+    {page && <SiteMenu lang={lang} page={page} />}
+    <main id="content">
+      <slot />
+    </main>
+    {
+      page && (
+        <footer id="footer">
+          <div id="copyright">
+            Copyright &copy; <span id="year">{year}</span> Capel Curig Community Centre
           </div>
-          {page && <SiteMenu lang={lang} page={page} />}
-        </div>
-      </div>
-      <SiteHeader lang={lang} minimal={!page} />
-      <div id="footer">
-        <div id="filler"></div>
-        {
-          page && (
-            <div id="copyright">
-              Copyright &copy; <span id="year">{year}</span> Capel Curig Community Centre
-            </div>
-          )
-        }
-        <div class="clear"></div>
-      </div>
-    </div>
+        </footer>
+      )
+    }
     <script>
       const year = document.getElementById('year');
       if (year) year.textContent = String(new Date().getFullYear());

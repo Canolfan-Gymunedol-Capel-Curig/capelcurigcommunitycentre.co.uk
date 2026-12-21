@@ -1,40 +1,41 @@
 ---
+import DonateButton from './DonateButton.astro';
 import { address, pagePath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  /** Omit the nav links and address (used by the 404 page). */
+  /** Omit the nav links, address and donate button (used by the 404 page). */
   minimal?: boolean;
 }
 const { lang, minimal = false } = Astro.props;
 const t = ui[lang];
 ---
 
-<div id="header">
-  {
-    !minimal && (
-      <ul>
-        <li><a href={pagePath(lang, 'location')}>{t.header.find}</a></li>
-        <li><a href={pagePath(lang, 'bookings')}>{t.header.contact}</a></li>
-        <li><a href={pagePath(lang, 'index')}>{t.header.about}</a></li>
-      </ul>
-    )
-  }
-  <div id="title">
+<header id="header">
+  <div class="header-inner">
+    <a class="brand" href={pagePath(lang, 'index')}>
+      <span class="brand-name">Capel Curig</span>
+      <span class="brand-sub">
+        <span lang="en">Community Centre</span>
+        <span lang="cy">Canolfan Gymunedol</span>
+      </span>
+    </a>
     {
       !minimal && (
-        <div id="address">
-          {t.centreName}<br />
-          {address.lines.map((line) => (<>{line}<br /></>))}
-          <br />
-          {address.email}
+        <div class="header-meta">
+          <ul class="header-links">
+            <li><a href={pagePath(lang, 'location')}>{t.header.find}</a></li>
+            <li><a href={pagePath(lang, 'bookings')}>{t.header.contact}</a></li>
+            <li><a href={pagePath(lang, 'index')}>{t.header.about}</a></li>
+          </ul>
+          <address>
+            {t.centreName}<br />
+            {address.lines.join(', ')}<br />
+            {address.email}
+          </address>
+          <DonateButton />
         </div>
       )
     }
-    <h1>
-      Capel Curig
-      <span>Community Centre Canolfan Gymunedol</span>
-    </h1>
   </div>
-  <div class="clear"></div>
-</div>
+</header>

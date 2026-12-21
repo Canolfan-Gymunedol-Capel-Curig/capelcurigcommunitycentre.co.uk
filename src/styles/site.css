@@ -4,14 +4,7 @@
   --link: #a83535;
   --link-visited: #a83535;
   --link-hover: #fc1f1f;
-  --link-active-bg: #073372;
-  --nav-bg: #d32a2a;
-  --nav-edge: #a83535;
-  --nav-text: #000038;
-  --nav-text-hover: #840000;
-  --nav-divider: #000038;
-  --nav-divider-hover: #000038;
-  --title-bg: #2c2c60 url(/images/title-e.jpg) 10px 10px no-repeat;
+  --title-bg: #2c2c60;
   --title-edge: #0b0b51;
   --side: #d32a2a;
   --side-edge: #a83535;
@@ -20,21 +13,19 @@
   --menu-hover-edge: #000038;
   --menu-active-bg: #2c2c60;
   --copyright: #840000;
-  --img-border: #000038;
+
+  --surface: #f3f4f8;
+  --rule: #dcdfe8;
+  --max: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 10px;
 }
 
 html[lang='cy'] {
   --text: #840000;
   --link: #073372;
   --link-visited: #0b0b51;
-  --link-active-bg: #840000;
-  --nav-bg: #073372;
-  --nav-edge: #0b0b51;
-  --nav-text: #fff;
-  --nav-text-hover: #0b0b51;
-  --nav-divider: #fff;
-  --nav-divider-hover: #fc1f1f;
-  --title-bg: #d32a2a url(/images/title-w.gif) 10px 10px no-repeat;
+  --title-bg: #d32a2a;
   --title-edge: #a83535;
   --side: #073372;
   --side-edge: #0b0b51;
@@ -43,38 +34,46 @@ html[lang='cy'] {
   --menu-hover-edge: #a83535;
   --menu-active-bg: #840000;
   --copyright: #0b0b51;
-  --img-border: #840000;
+}
+
+/* Banner photos exist only for About us and Booking. They are 554px wide, so they are never stretched. */
+body[data-page='index'] {
+  --banner: url(/images/h1-index.jpg);
+}
+
+body[data-page='bookings'] {
+  --banner: url(/images/h1-booking.jpg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  font-size: 80%;
-  font-family: 'Century Gothic', helvetica, arial;
-  line-height: 1.5em;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: 'Century Gothic', 'Avenir Next', Avenir, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text);
   background: #fff;
-  text-align: center;
-  margin: 0;
-  padding: 0;
 }
 
-#wrapper {
-  text-align: left;
-  top: 0;
-  width: 800px;
-  margin: 0 auto;
-  padding: 0;
-  background: url(/images/bg-m.jpg) top repeat-y;
-}
-
-a:link {
-  font-weight: bold;
-  text-decoration: none;
+a {
   color: var(--link);
 }
 
 a:visited {
-  text-decoration: underline;
-  font-weight: normal;
   color: var(--link-visited);
 }
 
@@ -82,304 +81,384 @@ a:hover {
   color: var(--link-hover);
 }
 
-a:active {
-  color: #fff;
-  font-weight: bold;
-  background: var(--link-active-bg);
+:focus-visible {
+  outline: 3px solid var(--link-hover);
+  outline-offset: 2px;
 }
 
-.clear {
-  clear: both;
-  height: 1px;
-  overflow: hidden;
-}
-
-/* Header */
+/* Header: full-width band with the centre name, quick links, address and donate button. */
 #header {
-  position: absolute;
-  top: 0;
-  width: 800px;
-  height: 200px;
+  color: #fff;
+  background:
+    radial-gradient(60rem 24rem at 100% 0, rgba(255, 255, 255, 0.14), transparent 60%),
+    linear-gradient(135deg, var(--title-bg), var(--title-edge));
+}
+
+#header :focus-visible {
+  outline-color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: var(--max);
   margin: 0 auto;
-  padding: 0;
-  background: url(/images/bg-t.jpg) top center no-repeat;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter);
 }
 
-#header ul {
-  position: absolute;
-  top: 50px;
-  left: 70px;
-  width: 660px;
-  height: 25px;
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  background-color: var(--nav-bg);
-  border-right: 20px solid var(--nav-edge);
-}
-
-#header ul li {
-  float: right;
-  padding: 0;
-  margin: 0;
-  font-size: 0.8em;
-  font-weight: normal;
+.brand,
+.brand:visited,
+.brand:hover {
   display: block;
-}
-
-#header ul li a,
-#header ul li a:visited {
-  padding: 0 10px;
-  color: var(--nav-text);
-  border-left: 1px solid var(--nav-divider);
+  color: #fff;
   text-decoration: none;
 }
 
-#header ul li a:hover {
-  color: var(--nav-text-hover);
-  background-color: #fefefe;
-  border-left: 1px solid var(--nav-divider-hover);
+.brand-name {
+  display: block;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-#title {
-  position: absolute;
-  top: 70px;
-  left: 50px;
-  width: 640px;
-  padding: 20px;
+.brand-sub {
+  display: block;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+  width: fit-content;
+}
+
+.brand-sub span + span::before {
+  content: '/';
+  margin: 0 0.75em;
+  opacity: 0.6;
+}
+
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.header-meta address {
+  font-style: normal;
+  opacity: 0.9;
+}
+
+/* Source order is Find, Contact, About; they display right to left. */
+.header-links {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header-links a,
+.header-links a:visited {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: #fff;
-  background: var(--title-bg);
-  border-right: 20px solid var(--title-edge);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-#title h1 {
-  position: absolute;
-  top: 30px;
-  left: 15px;
-  font-size: 3em;
-  line-height: 1em;
-  padding: 0;
+.header-links a:hover {
+  color: var(--title-edge);
+  background: #fff;
+}
+
+#donate-button-container {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+#donate-button {
   margin: 0;
-}
-
-#title h1 span {
-  visibility: hidden;
-}
-
-#address {
-  font-size: 0.9em;
-  line-height: 1.2em;
-  text-align: right;
-  float: right;
-  margin: 0;
-  padding: 0;
-}
-
-/* Content */
-#middle-wrapper {
-  position: relative;
-  top: 190px;
-  left: 0;
-  margin: 0;
-  padding: 0;
-  background: url(/images/bg-m.jpg) repeat-y 50% top;
-}
-
-#middle {
-  position: relative;
-  top: 0;
-  left: 70px;
-  width: 540px;
-  border-right: 20px solid var(--side-edge);
-  border-left: 120px solid var(--side);
-}
-
-#middle-content {
-  position: relative;
-  top: 0;
-  left: 25px;
-  width: 490px;
-  padding: 20px 0 0 0;
-}
-
-#middle h1 {
-  position: relative;
-  top: 0;
-  left: 0;
-  width: 490px;
-  height: 140px;
-  margin: 0 0 20px 0;
-  padding: 0;
-  font-size: 2.5em;
-  line-height: 1em;
-  font-weight: normal;
-  color: var(--heading);
-  background: url(/images/h1-index.jpg) no-repeat;
-}
-
-body[data-page='location'] #middle h1 {
-  background-image: url(/images/h1-location.jpg);
-}
-
-body[data-page='funding'] #middle h1 {
-  background-image: url(/images/h1-funding.jpg);
-}
-
-body[data-page='facilities'] #middle h1 {
-  background-image: url(/images/h1-facilities.jpg);
-}
-
-body[data-page='bookings'] #middle h1 {
-  background-image: url(/images/h1-booking.jpg);
-}
-
-body[data-page='capel'] #middle h1 {
-  background-image: url(/images/h1-capel.jpg);
-}
-
-#left-col {
-  float: left;
-  width: 230px;
-}
-
-#right-col {
-  float: right;
-  width: 230px;
-}
-
-.blue {
-  background: #2c2c60;
-  color: #fff;
-  font-weight: bold;
+  text-align: left;
 }
 
 /* Menu */
 #menu {
-  position: absolute;
-  top: 0;
-  left: -120px;
-  border-top: 20px solid #fff;
-  width: 120px;
+  background: var(--side);
+  border-bottom: 3px solid var(--side-edge);
+}
+
+#menu :focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
 }
 
 #menu ul {
-  position: relative;
-  top: 0;
-  left: 0;
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) - 1rem);
+  list-style: none;
 }
 
-#menu ul li {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  display: inline;
-}
-
-#menu ul li a,
-#menu ul li a:visited {
-  margin: 0;
-  padding: 0 0 0 5px;
-  font-size: 1.3em;
-  font-weight: bold;
-  line-height: 2em;
-  text-decoration: none;
+#menu a,
+#menu a:visited {
   display: block;
+  white-space: nowrap;
+  padding: 0 1rem;
+  font-weight: 600;
+  line-height: 2.75rem;
   color: #fff;
+  text-decoration: none;
 }
 
-#menu ul li a:hover {
-  background-color: var(--menu-hover-bg);
-  border-right: 3px solid var(--menu-hover-edge);
-  border-left: 3px solid var(--menu-hover-edge);
+#menu a:hover {
+  color: #fff;
+  background: var(--menu-hover-bg);
+  box-shadow: inset 0 -3px 0 var(--menu-hover-edge);
 }
 
-#menu ul li a[aria-current='page'] {
-  background-color: var(--menu-active-bg);
+#menu a[aria-current='page'] {
+  background: var(--menu-active-bg);
+  box-shadow: inset 0 -3px 0 #fff;
 }
 
-#menu li #language {
-  font-family: Verdana;
-  font-size: 1.4em;
-  line-height: 1.7em;
-  font-weight: bold;
+#menu .lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
 }
 
-#donate-button-container {
-  border: none;
+#menu .lang-switch a,
+#menu .lang-switch a:visited,
+#menu .lang-switch span {
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+}
+
+#menu .lang-switch span {
+  color: var(--side);
+  background: #fff;
+}
+
+#menu .lang-switch a {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+#menu .lang-switch a:hover {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+/* Content */
+#content {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  column-gap: 3rem;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
+}
+
+#content > :not(#left-col):not(#right-col) {
+  grid-column: 1 / -1;
+}
+
+/* Page title with its banner photo. */
+#content > h1 {
+  display: flow-root;
+  margin: 0 0 2rem;
+  padding-bottom: 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--heading);
+  border-bottom: 1px solid var(--rule);
+}
+
+body[data-page='index'] #content > h1::before,
+body[data-page='bookings'] #content > h1::before {
+  content: '';
+  display: block;
+  width: 100%;
+  max-width: 554px;
+  margin-bottom: 1rem;
+  aspect-ratio: 554 / 141;
+  background: var(--banner) center / 100% 100% no-repeat;
+  border-radius: var(--radius);
+}
+
+#content h2,
+#content h3 {
+  margin: 1.75rem 0 0.75rem;
+  line-height: 1.25;
+  color: var(--heading);
+}
+
+#content h2 {
+  padding-bottom: 0.25rem;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--side);
+}
+
+#content h3 {
+  font-size: 1.2rem;
+}
+
+#left-col > :first-child,
+#right-col > :first-child {
+  margin-top: 0;
+}
+
+#content p {
+  margin: 0 0 1em;
+}
+
+#content ul {
+  margin: 0 0 1em;
+  padding-left: 1.25rem;
+}
+
+#content li {
+  margin: 0.25rem 0;
+}
+
+#content a {
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+/* Photos */
+#content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.blue {
+  background: #2c2c60;
+  border-radius: var(--radius);
+}
+
+a#map {
+  display: block;
+  padding: 2rem 1rem;
   text-align: center;
 }
 
-#donate-button {
-  border: none;
-  text-align: center;
-  margin-top: 5pt;
+#content #map img {
+  margin: 0 auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Embeds */
+iframe {
+  display: block;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+#content > iframe {
+  margin-bottom: 2rem;
+}
+
+.map-embed {
+  width: 100%;
+  height: clamp(300px, 55vw, 500px);
 }
 
 /* Footer */
 #footer {
-  position: relative;
-  top: 190px;
-  left: 0;
-  width: 800px;
-  height: 70px;
-  background: url(/images/bg-b.jpg) no-repeat 2px 15px;
+  font-size: 0.85rem;
+  color: var(--copyright);
+  background: var(--surface);
+  border-top: 4px solid var(--side-edge);
 }
 
 #copyright {
-  position: relative;
-  top: 20px;
+  max-width: var(--max);
   margin: 0 auto;
-  width: 700px;
-  font-size: 0.8em;
-  line-height: 1em;
-  color: var(--copyright);
+  padding: 1.25rem var(--gutter);
 }
 
-#filler {
-  position: relative;
-  top: 0;
-  left: 0;
-  width: 800px;
-  height: 15px;
-  background: url(/images/bg-m.jpg) top repeat-y;
+/* Tablet and up: two content columns, banner beside the title, meta links right-aligned. */
+@media (min-width: 760px) {
+  .header-meta {
+    align-items: flex-end;
+    width: auto;
+    text-align: right;
+  }
+
+  #content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #left-col {
+    grid-column: 1;
+  }
+
+  #right-col {
+    grid-column: 2;
+  }
+
+  body[data-page='index'] #content > h1::before,
+  body[data-page='bookings'] #content > h1::before {
+    float: right;
+    width: 50%;
+    margin: 0 0 0 2rem;
+  }
 }
 
-/* Photos */
-/* The old XHTML 1.0 Transitional doctype gave almost-standards mode: no baseline gap below images. */
-img,
-iframe {
-  vertical-align: top;
-}
+/* Desktop: one menu row that stays visible while scrolling. */
+@media (min-width: 1000px) {
+  #menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
 
-img {
-  border: solid 1px var(--img-border);
-}
+  #menu ul {
+    display: flex;
+    align-items: stretch;
+  }
 
-#right-col img,
-#left-col img {
-  position: relative;
-  top: 0;
-  left: 0;
-  margin: 7px 7px 7px 0;
-  padding: 0;
-}
+  #menu a,
+  #menu a:visited {
+    line-height: 3rem;
+  }
 
-a#map {
-  color: #fff;
-  text-decoration: none;
-  display: block;
-  padding: 40px 0;
-}
-
-a#map:visited {
-  color: #fff;
-  text-decoration: none;
-}
-
-#map img {
-  border: 0;
+  #menu .menu-end {
+    margin-left: auto;
+  }
 }

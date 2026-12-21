@@ -1,5 +1,4 @@
 ---
-import DonateButton from './DonateButton.astro';
 import { langs, menuPages, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
 
 interface Props {
@@ -7,10 +6,9 @@ interface Props {
   page: PageKey;
 }
 const { lang, page } = Astro.props;
-const other = langs.find((l) => l !== lang)!;
 ---
 
-<div id="menu">
+<nav id="menu">
   <ul>
     {
       menuPages.map((key) => (
@@ -21,11 +19,18 @@ const other = langs.find((l) => l !== lang)!;
         </li>
       ))
     }
-    <li>
-      <a href={pagePath(other, page)} id="language" lang={other} hreflang={other}>
-        {ui[other].name}
-      </a>
+    <li class="menu-end lang-switch">
+      {
+        langs.map((l) =>
+          l === lang ? (
+            <span lang={l} aria-current="true">{ui[l].code}</span>
+          ) : (
+            <a href={pagePath(l, page)} lang={l} hreflang={l} title={ui[l].name} aria-label={ui[l].name}>
+              {ui[l].code}
+            </a>
+          )
+        )
+      }
     </li>
-    <DonateButton />
   </ul>
-</div>
+</nav>

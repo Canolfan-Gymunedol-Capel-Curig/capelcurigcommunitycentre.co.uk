@@ -46,8 +46,8 @@ One route file generates all 14 pages, and one layout supplies everything they s
     ├── layouts/
     │   └── Layout.astro    <html>, <head>, header, menu, footer, copyright year
     ├── components/
-    │   ├── SiteHeader.astro  Top links, address block, title banner
-    │   ├── SiteMenu.astro    Side menu and language switch
+    │   ├── SiteHeader.astro  Title band, top links, address block, donate button
+    │   ├── SiteMenu.astro    Menu bar and EN / CY language switch
     │   └── DonateButton.astro  PayPal donate button
     ├── content/
     │   ├── en/*.astro      English page bodies, one file per page
@@ -65,8 +65,8 @@ One route file generates all 14 pages, and one layout supplies everything they s
 - **Menu labels, header links, address, email:** `src/i18n/ui.ts`.
 - **Page titles and descriptions:** `src/i18n/meta.ts`.
 - **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The Welsh theme overrides them under `html[lang='cy']`, so the layout rules exist once.
-- **Which header image a page uses:** `body[data-page='...']` rules in `site.css`. The layout sets `data-page` from the page key. Pages without a rule use `h1-index.jpg`.
-- **PayPal button:** `src/components/DonateButton.astro` (button ID `LU2XDK2588ZAS`).
+- **Page banner photos:** only About us and Booking have one. See the `body[data-page=...]` rules at the top of `site.css`; the layout sets `data-page` from the page key.
+- **PayPal button (shown in the header):** `src/components/DonateButton.astro` (button ID `LU2XDK2588ZAS`).
 - **Booking and map embeds:** iframes in `src/content/<lang>/bookings.astro`, `location.astro` and `agm.astro`.
 
 ## Editing
@@ -88,7 +88,7 @@ Put the file in `public/images/` (or `public/images/photos/`) and refer to it wi
 1. In `src/i18n/ui.ts`, add the key to `menuPages`, its URL segment to `slugs`, and its label to both `ui.en.menu` and `ui.cy.menu`.
 2. In `src/i18n/meta.ts`, add a title (and optional description) for both languages.
 3. Create `src/content/en/<key>.astro` and `src/content/cy/<key>.astro`, starting each with an `<h1>`.
-4. Optional: add a `body[data-page='<key>'] #middle h1` rule in `site.css` for its header image.
+4. Optional: banner photos are set per page in `site.css` (see above); most pages have none.
 
 If a content file is missing, `npm run build` fails with `TypeError: Cannot read properties of undefined (reading 'default')` while rendering that page. A missing label or title is not caught by the build, because there is no type-check step, so the page would render with a blank menu entry or title. The route file does not need changes.
 

@@ -32,7 +32,8 @@ export function pagePath(lang: Lang, page: PageKey): string {
 
 export const ui = {
   en: {
-    name: 'ENGLISH',
+    name: 'English',
+    code: 'EN',
     menu: {
       index: 'About us',
       funding: 'Funding',
@@ -46,7 +47,8 @@ export const ui = {
     centreName: 'Capel Curig Community Centre',
   },
   cy: {
-    name: 'CYMRAEG',
+    name: 'Cymraeg',
+    code: 'CY',
     menu: {
       index: 'Amdanom ni',
       funding: 'Cronfa',
