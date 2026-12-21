@@ -52,7 +52,7 @@ export const ui = {
       facilities: 'Cyfleusterau',
       bookings: 'Bwcio',
       location: 'Lleoliad',
-      agm: 'AGMs',
+      agm: 'CCB',
     } satisfies Record<PageKey, string>,
     centreName: 'Canolfan Gymunedol Capel Curig',
     footer: {

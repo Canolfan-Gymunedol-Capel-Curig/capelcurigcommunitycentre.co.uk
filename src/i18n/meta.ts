@@ -22,6 +22,6 @@ export const meta: Record<Lang, Record<PageKey, Meta>> = {
     facilities: { title: 'Capel Curig: Cyfleusterau' },
     bookings: { title: 'Capel Curig: Bwcio' },
     location: { title: 'Capel Curig: Lleoliad' },
-    agm: { title: 'Capel Curig: AGMs' },
+    agm: { title: 'Capel Curig: CCB' },
   },
 };
