@@ -44,6 +44,7 @@ export const ui = {
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
     centreName: 'Capel Curig Community Centre',
+    footer: { copyright: 'Copyright', companyNumber: 'Company number' },
   },
   cy: {
     name: 'Cymraeg',
@@ -58,10 +59,18 @@ export const ui = {
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
     centreName: 'Canolfan Gymunedol Capel Curig',
+    footer: { copyright: 'Hawlfraint', companyNumber: 'Rhif cwmni' },
   },
 } as const;
 
 export const address = {
   lines: ['Capel Curig', 'Betws y Coed', 'LL24 0EE'],
   email: 'gwyb@capelcurigcommunitycentre.co.uk',
+};
+
+/** The registered company that owns the site. Name and number as shown at Companies House. */
+export const company = {
+  name: 'Canolfan Gymunedol Capel Curig Community Centre',
+  number: '05012879',
+  url: 'https://find-and-update.company-information.service.gov.uk/company/05012879',
 };

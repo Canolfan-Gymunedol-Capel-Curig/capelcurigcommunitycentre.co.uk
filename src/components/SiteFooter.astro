@@ -1,0 +1,39 @@
+---
+import { address, company, menuPages, pagePath, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-about">
+      <p class="footer-name">{t.centreName}</p>
+      <address>
+        {address.lines.join(', ')}<br />
+        <a href={`mailto:${address.email}`}>{address.email}</a>
+      </address>
+    </div>
+    <nav class="footer-nav" aria-label={t.centreName}>
+      <ul>
+        {
+          menuPages.map((key) => (
+            <li><a href={pagePath(lang, key)}>{t.menu[key]}</a></li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <p>
+      {t.footer.copyright} &copy; <span id="year">{year}</span> {company.name}
+      <span class="footer-sep" aria-hidden="true">&middot;</span>
+      {t.footer.companyNumber}
+      <a href={company.url} target="_blank" rel="noopener">{company.number}</a>
+    </p>
+  </div>
+</footer>

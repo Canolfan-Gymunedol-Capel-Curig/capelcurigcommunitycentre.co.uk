@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteMenu from '../components/SiteMenu.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { langs, pagePath, type Lang, type PageKey } from '../i18n/ui';
 
 interface Props {
@@ -12,7 +13,6 @@ interface Props {
   description?: string;
 }
 const { lang, page, title, description } = Astro.props;
-const year = new Date().getFullYear();
 const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
 ---
 
@@ -38,15 +38,7 @@ const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
     <main id="content">
       <slot />
     </main>
-    {
-      page && (
-        <footer id="footer">
-          <div id="copyright">
-            Copyright &copy; <span id="year">{year}</span> Capel Curig Community Centre
-          </div>
-        </footer>
-      )
-    }
+    {page && <SiteFooter lang={lang} />}
     <script>
       const year = document.getElementById('year');
       if (year) year.textContent = String(new Date().getFullYear());

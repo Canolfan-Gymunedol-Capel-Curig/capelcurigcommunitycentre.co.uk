@@ -44,10 +44,11 @@ One route file generates all 14 pages, and one layout supplies everything they s
     │   ├── [...path].astro One route; builds every page in both languages
     │   └── 404.astro       Bilingual "page not found"
     ├── layouts/
-    │   └── Layout.astro    <html>, <head>, header, menu, footer, copyright year
+    │   └── Layout.astro    <html>, <head>, header, menu, footer
     ├── components/
     │   ├── SiteHeader.astro  Title band, address block, donate button
     │   ├── SiteMenu.astro    Menu bar and EN / CY language switch
+    │   ├── SiteFooter.astro  Footer: details, page links, copyright and company number
     │   └── DonateButton.astro  PayPal donate button
     ├── content/
     │   ├── en/*.astro      English page bodies, one file per page
@@ -62,7 +63,7 @@ One route file generates all 14 pages, and one layout supplies everything they s
 ### What lives where
 
 - **Page text and images:** `src/content/<lang>/<page>.astro`. Each file is plain HTML starting at the page's `<h1>`. The layout wraps it, so it has no `<html>`, `<head>`, menu or footer.
-- **Menu labels, address, email:** `src/i18n/ui.ts`.
+- **Menu labels, address, email, registered company name and number:** `src/i18n/ui.ts`.
 - **Page titles and descriptions:** `src/i18n/meta.ts`.
 - **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The Welsh theme overrides them under `html[lang='cy']`, so the layout rules exist once.
 - **PayPal button (shown in the header):** `src/components/DonateButton.astro` (button ID `LU2XDK2588ZAS`).
