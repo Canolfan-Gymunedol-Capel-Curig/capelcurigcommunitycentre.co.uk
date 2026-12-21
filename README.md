@@ -20,13 +20,13 @@ npm run dev       # dev server with live reload at http://localhost:4321
 |---|---|
 | `npm run dev` | Dev server at http://localhost:4321. Pages reload when you save a file. |
 | `npm run dev -- --host` | Same, but also prints a Network address such as `http://192.168.x.x:4321`. Open it on a phone on the same Wi-Fi to check the mobile layout. |
-| `npm run build` | Builds the whole site into `dist/` (10 pages plus the 404 page). |
-| `npm run check` | Type-checks the `.astro` and `.ts` files. It catches a missing menu label or a mistyped page key, which `npm run build` does not. |
+| `npm run build` | Type-checks, then builds the whole site into `dist/` (10 pages plus the 404 page). Stops before building if the check fails. |
+| `npm run check` | Type-checks the `.astro` and `.ts` files without building. It catches a missing menu label or a mistyped page key. |
 | `npm run preview` | Serves `dist/` at http://localhost:4321, so you see the real build. Run `npm run build` first. |
 
 Notes:
 
-- There are no tests. `npm run check` and `npm run build` are the checks; Cloudflare runs only the build.
+- There are no tests. `npm run build` is the check: it runs `npm run check` first, and Cloudflare runs the same command, so a type error blocks a deploy.
 - `npm run dev` and `npm run preview` both ignore `public/_headers`, so an embed that works locally can still be blocked on the live site. See "Allow a new third-party embed or script".
 - To check the Welsh pages, use the EN / CY switch at the top right, or go to `/cy/`.
 
@@ -109,7 +109,7 @@ The site is deployed with **Cloudflare Pages**, connected to this GitHub reposit
 ### Publishing a change
 
 1. Edit the files and check them with `npm run dev`.
-2. Run `npm run build`. It must finish with no errors, since Cloudflare runs the same command.
+2. Run `npm run build`. It must finish with no errors, since Cloudflare runs the same command, including the type check.
 3. Commit and push to `main`.
 4. Cloudflare builds and publishes the site. Watch the build in the Cloudflare Pages dashboard, where it also shows the build log if something fails. Then reload the live site. Browsers cache pages and images, so a hard refresh may be needed.
 
