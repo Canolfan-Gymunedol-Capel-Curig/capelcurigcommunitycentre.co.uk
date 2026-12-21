@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.paypalobjects.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.paypalobjects.com; frame-src https://www.google.com https://drive.google.com https://v2.hallmaster.co.uk https://www.paypal.com; connect-src 'self' https://cloudflareinsights.com https://www.paypal.com; frame-ancestors 'none'; base-uri 'self'; form-action https://www.paypal.com
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
