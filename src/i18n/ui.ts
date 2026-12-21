@@ -48,7 +48,7 @@ export const ui = {
   cy: {
     name: 'CYMRAEG',
     menu: {
-      index: 'Am danom mi',
+      index: 'Amdanom ni',
       funding: 'Cronfa',
       facilities: 'Cyfleusterau',
       bookings: 'Bwcio',
@@ -56,7 +56,7 @@ export const ui = {
       capel: 'Capel Curig',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
-    header: { find: 'Ffeindiwch ni', contact: 'Cysylltwch a ni', about: 'Am danom mi' },
+    header: { find: 'Ffeindiwch ni', contact: 'Cysylltwch â ni', about: 'Amdanom ni' },
     centreName: 'Canolfan Gymunedol Capel Curig',
   },
 } as const;
