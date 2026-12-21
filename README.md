@@ -1,6 +1,6 @@
 # Capel Curig Community Centre website
 
-Source for [capelcurigcommunitycentre.co.uk](https://capelcurigcommunitycentre.co.uk): a static, bilingual (English and Welsh) site that directs visitors to the booking pages and the PayPal donation button. It is built with [Astro](https://astro.build) and deployed on Cloudflare Pages. It collects no private data and has no server code.
+Source for [capelcurigcommunitycentre.co.uk](https://capelcurigcommunitycentre.co.uk): a static, bilingual (English and Welsh) site. It is built with [Astro](https://astro.build) and deployed on Cloudflare Pages. It collects no private data and has no server code.
 
 ## Quick start
 
@@ -92,10 +92,6 @@ Put the file in `public/images/` (or `public/images/photos/`) and refer to it wi
 
 If a content file is missing, `npm run build` fails with `TypeError: Cannot read properties of undefined (reading 'default')` while rendering that page. A missing label or title is not caught by the build, because there is no type-check step, so the page would render with a blank menu entry or title. The route file does not need changes.
 
-### Add a language
-
-This needs more than a new folder. Add the code to `langs` and a `ui` entry in `src/i18n/ui.ts`, a set of titles in `meta.ts`, a content folder, and a theme block in `site.css`. Update `pagePath` and `SiteMenu.astro`, which currently assume exactly two languages (the language switch links to "the other one").
-
 ### Allow a new third-party embed or script
 
 `public/_headers` sets a Content-Security-Policy. Anything loaded from a new domain (an iframe, script, image or API call) is blocked until its origin is added to the relevant directive (`frame-src`, `script-src`, `img-src`, `connect-src`). Check the browser console if an embed shows up blank.
@@ -118,10 +114,6 @@ These are the settings the repository is written for. Confirm them in the Cloudf
 - `public/_headers` is applied by Cloudflare Pages. It has no effect in `npm run dev` or `npm run preview`.
 - `dist/` and `node_modules/` are build output and are not committed.
 
-### Not-found pages and old URLs
-
-Unknown URLs get `dist/404.html`, which links to both home pages. The previous site used URLs like `/index-w.html` and `/capel.html`. They are no longer served and are not redirected. To redirect any of them, add a `public/_redirects` file (see the [Cloudflare docs](https://developers.cloudflare.com/pages/configuration/redirects/)).
-
 ## Dependencies
 
 The only dependency is `astro`. Cloudflare installs with `npm ci`, which fails if `package-lock.json` does not list the Linux builds of platform-specific packages such as `sharp` and `esbuild`. A lockfile written on macOS with a newer npm can leave them out. If a build fails at the install step with "Missing: ... from lock file", regenerate it in a clean directory with the same npm major version as Cloudflare:
@@ -137,10 +129,3 @@ To check the result, run `npm ci` in a fresh copy of the repository.
 ## Images and Git LFS
 
 `.gitattributes` stores `*.jpg`, `*.jpeg`, `*.png` and `*.gif` in Git LFS. Install [Git LFS](https://git-lfs.com) and run `git lfs install` once before cloning or adding images. Without it, images are checked out as small text pointer files and the site shows broken images locally.
-
-## Conventions
-
-- Keep the existing copy as it is unless you intend to change it. It includes spellings carried over from the original site.
-- Keep the English and Welsh versions of a page structurally the same, so the layout looks the same in both.
-- The copyright year is generated at build time and refreshed in the browser. Do not hard-code it.
-- The layout is a fixed 800px design (`<meta name="viewport" content="width=800">`). It is not responsive.
