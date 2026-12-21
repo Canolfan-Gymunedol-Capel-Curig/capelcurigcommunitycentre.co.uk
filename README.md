@@ -21,11 +21,12 @@ npm run dev       # dev server with live reload at http://localhost:4321
 | `npm run dev` | Dev server at http://localhost:4321. Pages reload when you save a file. |
 | `npm run dev -- --host` | Same, but also prints a Network address such as `http://192.168.x.x:4321`. Open it on a phone on the same Wi-Fi to check the mobile layout. |
 | `npm run build` | Builds the whole site into `dist/` (10 pages plus the 404 page). |
+| `npm run check` | Type-checks the `.astro` and `.ts` files. It catches a missing menu label or a mistyped page key, which `npm run build` does not. |
 | `npm run preview` | Serves `dist/` at http://localhost:4321, so you see the real build. Run `npm run build` first. |
 
 Notes:
 
-- There is no test or type-check script. `npm run build` is the check.
+- There are no tests. `npm run check` and `npm run build` are the checks; Cloudflare runs only the build.
 - `npm run dev` and `npm run preview` both ignore `public/_headers`, so an embed that works locally can still be blocked on the live site. See "Allow a new third-party embed or script".
 - To check the Welsh pages, use the EN / CY switch at the top right, or go to `/cy/`.
 
@@ -91,7 +92,7 @@ Put the file in `public/images/` (or `public/images/photos/`) and refer to it wi
 1. In `src/i18n/ui.ts`, add the key to `menuPages` (it is also the URL segment) and its label to both `ui.en.menu` and `ui.cy.menu`.
 2. Create `src/pages/<key>.astro` and `src/pages/cy/<key>.astro`. Copy an existing page and change `page="..."` and the content.
 
-The build does not catch a missing menu label, so check the menu and tab title in both languages.
+`npm run check` fails if a menu label is missing in either language.
 
 ### Enlarge an image in a lightbox
 
@@ -137,7 +138,7 @@ These are the settings the repository is written for. Confirm them in the Cloudf
 
 ## Dependencies
 
-The only dependency is `astro`. Cloudflare installs with `npm ci`, which fails if `package-lock.json` does not list the Linux builds of platform-specific packages such as `sharp` and `esbuild`. A lockfile written on macOS with a newer npm can leave them out. If a build fails at the install step with "Missing: ... from lock file", regenerate it in a clean directory with the same npm major version as Cloudflare:
+The only runtime dependency is `astro`. `@astrojs/check` and `typescript` are dev dependencies used by `npm run check`. Cloudflare installs with `npm ci`, which fails if `package-lock.json` does not list the Linux builds of platform-specific packages such as `sharp` and `esbuild`. A lockfile written on macOS with a newer npm can leave them out. If a build fails at the install step with "Missing: ... from lock file", regenerate it in a clean directory with the same npm major version as Cloudflare:
 
 ```sh
 mkdir /tmp/lock && cp package.json /tmp/lock/ && cd /tmp/lock
