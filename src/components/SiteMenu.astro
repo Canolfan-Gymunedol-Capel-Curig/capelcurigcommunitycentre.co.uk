@@ -1,0 +1,31 @@
+---
+import DonateButton from './DonateButton.astro';
+import { langs, menuPages, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const other = langs.find((l) => l !== lang)!;
+---
+
+<div id="menu">
+  <ul>
+    {
+      menuPages.map((key) => (
+        <li>
+          <a href={pagePath(lang, key)} aria-current={key === page ? 'page' : undefined}>
+            {ui[lang].menu[key]}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <a href={pagePath(other, page)} id="language" lang={other} hreflang={other}>
+        {ui[other].name}
+      </a>
+    </li>
+    <DonateButton />
+  </ul>
+</div>

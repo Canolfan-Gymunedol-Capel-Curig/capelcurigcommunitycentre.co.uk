@@ -1,0 +1,64 @@
+---
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteMenu from '../components/SiteMenu.astro';
+import { langs, pagePath, type Lang, type PageKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Menu page this belongs to. Omit for pages outside the menu (404). */
+  page?: PageKey;
+  title: string;
+  description?: string;
+}
+const { lang, page, title, description } = Astro.props;
+const year = new Date().getFullYear();
+const canonical = page ? new URL(pagePath(lang, page), Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=800" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {!page && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      page &&
+        langs.map((l) => (
+          <link rel="alternate" hreflang={l} href={new URL(pagePath(l, page), Astro.site)} />
+        ))
+    }
+  </head>
+  <body data-page={page ?? 'index'}>
+    <div id="wrapper">
+      <div id="middle-wrapper">
+        <div id="middle">
+          <div id="middle-content">
+            <slot />
+            <div class="clear"></div>
+          </div>
+          {page && <SiteMenu lang={lang} page={page} />}
+        </div>
+      </div>
+      <SiteHeader lang={lang} minimal={!page} />
+      <div id="footer">
+        <div id="filler"></div>
+        {
+          page && (
+            <div id="copyright">
+              Copyright &copy; <span id="year">{year}</span> Capel Curig Community Centre
+            </div>
+          )
+        }
+        <div class="clear"></div>
+      </div>
+    </div>
+    <script>
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>

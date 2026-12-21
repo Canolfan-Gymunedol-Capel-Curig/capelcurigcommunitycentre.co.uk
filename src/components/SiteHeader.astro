@@ -1,0 +1,40 @@
+---
+import { address, pagePath, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Omit the nav links and address (used by the 404 page). */
+  minimal?: boolean;
+}
+const { lang, minimal = false } = Astro.props;
+const t = ui[lang];
+---
+
+<div id="header">
+  {
+    !minimal && (
+      <ul>
+        <li><a href={pagePath(lang, 'location')}>{t.header.find}</a></li>
+        <li><a href={pagePath(lang, 'bookings')}>{t.header.contact}</a></li>
+        <li><a href={pagePath(lang, 'index')}>{t.header.about}</a></li>
+      </ul>
+    )
+  }
+  <div id="title">
+    {
+      !minimal && (
+        <div id="address">
+          {t.centreName}<br />
+          {address.lines.map((line) => (<>{line}<br /></>))}
+          <br />
+          {address.email}
+        </div>
+      )
+    }
+    <h1>
+      Capel Curig
+      <span>Community Centre Canolfan Gymunedol</span>
+    </h1>
+  </div>
+  <div class="clear"></div>
+</div>

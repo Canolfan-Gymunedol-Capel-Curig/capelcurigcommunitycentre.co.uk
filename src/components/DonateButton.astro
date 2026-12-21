@@ -1,0 +1,28 @@
+<li id="donate-button-container">
+  <div id="donate-button"></div>
+  <script
+    is:inline
+    id="paypal-sdk"
+    async
+    src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js"
+    charset="UTF-8"></script>
+  <script>
+    function renderDonateButton() {
+      (window as any).PayPal.Donation.Button({
+        env: 'production',
+        hosted_button_id: 'LU2XDK2588ZAS',
+        image: {
+          src: 'https://www.paypalobjects.com/en_GB/i/btn/btn_donate_LG.gif',
+          alt: 'Donate with PayPal button',
+          title: 'PayPal - The safer, easier way to pay online!',
+        },
+      }).render('#donate-button');
+    }
+
+    if ((window as any).PayPal) {
+      renderDonateButton();
+    } else {
+      document.getElementById('paypal-sdk')?.addEventListener('load', renderDonateButton);
+    }
+  </script>
+</li>

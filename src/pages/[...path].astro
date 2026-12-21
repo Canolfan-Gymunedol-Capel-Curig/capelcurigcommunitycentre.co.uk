@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import { meta } from '../i18n/meta';
+import { langs, menuPages, pagePath, type Lang, type PageKey } from '../i18n/ui';
+
+export const getStaticPaths = (() =>
+  langs.flatMap((lang) =>
+    menuPages.map((page) => ({
+      // pagePath gives "/", "/funding/", "/cy/", ...; routes take no leading/trailing slash.
+      params: { path: pagePath(lang, page).replace(/^\/|\/$/g, '') || undefined },
+      props: { lang, page },
+    })),
+  )) satisfies GetStaticPaths;
+
+const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
+
+const fragments = import.meta.glob<{ default: (props: object) => unknown }>('../content/*/*.astro', {
+  eager: true,
+});
+const Content = fragments[`../content/${lang}/${page}.astro`].default as any;
+const { title, description } = meta[lang][page];
+---
+
+<Layout lang={lang} page={page} title={title} description={description}>
+  <Content />
+</Layout>
