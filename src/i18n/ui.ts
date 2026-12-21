@@ -35,7 +35,7 @@ export const ui = {
     name: 'English',
     code: 'EN',
     menu: {
-      index: 'About us',
+      index: 'Home',
       funding: 'Funding',
       facilities: 'Facilities',
       bookings: 'Booking',
@@ -43,14 +43,13 @@ export const ui = {
       capel: 'Capel Curig',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
-    header: { find: 'Find Us', contact: 'Contact Us', about: 'About Us' },
     centreName: 'Capel Curig Community Centre',
   },
   cy: {
     name: 'Cymraeg',
     code: 'CY',
     menu: {
-      index: 'Amdanom ni',
+      index: 'Hafan',
       funding: 'Cronfa',
       facilities: 'Cyfleusterau',
       bookings: 'Bwcio',
@@ -58,7 +57,6 @@ export const ui = {
       capel: 'Capel Curig',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
-    header: { find: 'Ffeindiwch ni', contact: 'Cysylltwch â ni', about: 'Amdanom ni' },
     centreName: 'Canolfan Gymunedol Capel Curig',
   },
 } as const;

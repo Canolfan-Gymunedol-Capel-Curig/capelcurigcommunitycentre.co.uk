@@ -4,7 +4,7 @@ import { address, pagePath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  /** Omit the nav links, address and donate button (used by the 404 page). */
+  /** Omit the address and donate button (used by the 404 page). */
   minimal?: boolean;
 }
 const { lang, minimal = false } = Astro.props;
@@ -14,24 +14,17 @@ const t = ui[lang];
 <header id="header">
   <div class="header-inner">
     <a class="brand" href={pagePath(lang, 'index')}>
+      <span class="brand-line" lang="cy">Canolfan Gymunedol</span>
       <span class="brand-name">Capel Curig</span>
-      <span class="brand-sub">
-        <span lang="en">Community Centre</span>
-        <span lang="cy">Canolfan Gymunedol</span>
-      </span>
+      <span class="brand-line" lang="en">Community Centre</span>
     </a>
     {
       !minimal && (
         <div class="header-meta">
-          <ul class="header-links">
-            <li><a href={pagePath(lang, 'location')}>{t.header.find}</a></li>
-            <li><a href={pagePath(lang, 'bookings')}>{t.header.contact}</a></li>
-            <li><a href={pagePath(lang, 'index')}>{t.header.about}</a></li>
-          </ul>
           <address>
             {t.centreName}<br />
             {address.lines.join(', ')}<br />
-            {address.email}
+            <a href={`mailto:${address.email}`}>{address.email}</a>
           </address>
           <DonateButton />
         </div>

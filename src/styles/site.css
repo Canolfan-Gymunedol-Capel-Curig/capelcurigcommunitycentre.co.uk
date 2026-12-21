@@ -36,15 +36,6 @@ html[lang='cy'] {
   --copyright: #0b0b51;
 }
 
-/* Banner photos exist only for About us and Booking. They are 554px wide, so they are never stretched. */
-body[data-page='index'] {
-  --banner: url(/images/h1-index.jpg);
-}
-
-body[data-page='bookings'] {
-  --banner: url(/images/h1-booking.jpg);
-}
-
 *,
 *::before,
 *::after {
@@ -125,22 +116,23 @@ a:hover {
   line-height: 1;
 }
 
-.brand-sub {
+.brand-line {
   display: block;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.18em;
+  line-height: 1;
   text-transform: uppercase;
-  border-top: 2px solid rgba(255, 255, 255, 0.55);
-  width: fit-content;
 }
 
-.brand-sub span + span::before {
-  content: '/';
-  margin: 0 0.75em;
-  opacity: 0.6;
+.brand-line:first-child {
+  margin-bottom: 0.75rem;
+}
+
+/* English follows the place name, so it ends flush with "Curig". The negative margin cancels the trailing letter-spacing. */
+.brand-line:last-child {
+  margin: 0.75rem -0.18em 0 0;
+  text-align: right;
 }
 
 .header-meta {
@@ -158,34 +150,16 @@ a:hover {
   opacity: 0.9;
 }
 
-/* Source order is Find, Contact, About; they display right to left. */
-.header-links {
-  display: flex;
-  flex-direction: row-reverse;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.header-links a,
-.header-links a:visited {
-  display: inline-block;
-  padding: 0.3rem 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+.header-meta address a,
+.header-meta address a:visited {
+  font-weight: inherit;
   color: #fff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  transition: background-color 0.15s, color 0.15s;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.header-links a:hover {
-  color: var(--title-edge);
-  background: #fff;
+.header-meta address a:hover {
+  text-decoration-thickness: 2px;
 }
 
 #donate-button-container {
@@ -289,7 +263,7 @@ a:hover {
   grid-column: 1 / -1;
 }
 
-/* Page title with its banner photo. */
+/* Page title. */
 #content > h1 {
   display: flow-root;
   margin: 0 0 2rem;
@@ -299,18 +273,6 @@ a:hover {
   line-height: 1.1;
   color: var(--heading);
   border-bottom: 1px solid var(--rule);
-}
-
-body[data-page='index'] #content > h1::before,
-body[data-page='bookings'] #content > h1::before {
-  content: '';
-  display: block;
-  width: 100%;
-  max-width: 554px;
-  margin-bottom: 1rem;
-  aspect-ratio: 554 / 141;
-  background: var(--banner) center / 100% 100% no-repeat;
-  border-radius: var(--radius);
 }
 
 #content h2,
@@ -411,7 +373,7 @@ iframe {
   padding: 1.25rem var(--gutter);
 }
 
-/* Tablet and up: two content columns, banner beside the title, meta links right-aligned. */
+/* Tablet and up: two content columns, address and donate button right-aligned. */
 @media (min-width: 760px) {
   .header-meta {
     align-items: flex-end;
@@ -429,13 +391,6 @@ iframe {
 
   #right-col {
     grid-column: 2;
-  }
-
-  body[data-page='index'] #content > h1::before,
-  body[data-page='bookings'] #content > h1::before {
-    float: right;
-    width: 50%;
-    margin: 0 0 0 2rem;
   }
 }
 
