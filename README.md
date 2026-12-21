@@ -1,6 +1,6 @@
 # Capel Curig Community Centre website
 
-Source for [capelcurigcommunitycentre.co.uk](https://capelcurigcommunitycentre.co.uk): a static, bilingual (English and Welsh) site. It is built with [Astro](https://astro.build) and deployed on Cloudflare Pages. It collects no private data and has no server code.
+Source for [capelcurigcommunitycentre.co.uk](https://capelcurigcommunitycentre.co.uk): a static, bilingual (English and Welsh) site. It is built with [Astro](https://astro.build) and deployed on Cloudflare Pages. It has no server code, forms or accounts, and its own code sets no cookies. It uses Cloudflare Web Analytics, which counts page views without cookies. Embedded third-party content (Google Maps and Drive, the Hallmaster booking calendar and the PayPal button) is loaded from those services and is covered by their own policies.
 
 ## Run it locally
 
@@ -154,6 +154,7 @@ These are the settings the repository is written for. Confirm them in the Cloudf
 - A push to `main` updates the live site.
 - A push to any other branch gets a separate preview deployment at its own URL. Create a branch, push it, and open the preview URL from the Cloudflare Pages dashboard or the GitHub check. Merge to `main` when it looks right.
 - `public/_headers` is applied by Cloudflare Pages. It has no effect in `npm run dev` or `npm run preview`.
+- **Analytics:** Cloudflare Web Analytics is turned on from the Cloudflare dashboard (Web Analytics, or the Pages project's settings), not from this repository. Cloudflare adds its beacon script to the pages when they are served, so it does not appear in the source or in `npm run dev`. `_headers` already allows its two domains (`static.cloudflareinsights.com` and `cloudflareinsights.com`).
 - `dist/` and `node_modules/` are build output and are not committed.
 
 ## Dependencies
