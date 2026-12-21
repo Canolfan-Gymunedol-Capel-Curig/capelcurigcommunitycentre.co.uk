@@ -2,16 +2,32 @@
 
 Source for [capelcurigcommunitycentre.co.uk](https://capelcurigcommunitycentre.co.uk): a static, bilingual (English and Welsh) site. It is built with [Astro](https://astro.build) and deployed on Cloudflare Pages. It collects no private data and has no server code.
 
-## Quick start
+## Run it locally
 
-Requires Node.js 22.12 or newer (`.node-version` pins 22 for Cloudflare).
+You need:
+
+- **Node.js 22.12 or newer.** `.node-version` pins 22, which is what Cloudflare uses.
+- **Git LFS**, installed before you clone. Otherwise the images are checked out as text pointer files and show as broken. See "Images and Git LFS" below.
 
 ```sh
+git clone git@github.com:Canolfan-Gymunedol-Capel-Curig/capelcurigcommunitycentre.co.uk.git
+cd capelcurigcommunitycentre.co.uk
 npm ci            # install dependencies from the lockfile
 npm run dev       # dev server with live reload at http://localhost:4321
-npm run build     # static site written to dist/
-npm run preview   # serve dist/ at http://localhost:4321 to check the real build
 ```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server at http://localhost:4321. Pages reload when you save a file. |
+| `npm run dev -- --host` | Same, but also prints a Network address such as `http://192.168.x.x:4321`. Open it on a phone on the same Wi-Fi to check the mobile layout. |
+| `npm run build` | Builds the whole site into `dist/` (10 pages plus the 404 page). |
+| `npm run preview` | Serves `dist/` at http://localhost:4321, so you see the real build. Run `npm run build` first. |
+
+Notes:
+
+- There is no test or type-check script. `npm run build` is the check: it fails if a page's content file is missing, but not if a label or title is missing (see "Add a page").
+- `npm run dev` and `npm run preview` both ignore `public/_headers`, so an embed that works locally can still be blocked on the live site. See "Allow a new third-party embed or script".
+- To check the Welsh pages, use the EN / CY switch at the top right, or go to `/cy/`.
 
 ## How the site is put together
 
@@ -31,6 +47,7 @@ One route file generates all 10 pages, and one layout supplies everything they s
 .
 ├── astro.config.mjs        Site URL (used for canonical and hreflang links)
 ├── package.json            Scripts and the single dependency (astro)
+├── tsconfig.json           TypeScript settings for the .astro files
 ├── package-lock.json       Lockfile; see "Dependencies" below
 ├── .node-version           Node version used by Cloudflare Pages
 ├── .gitattributes          Git LFS rules for images
@@ -64,9 +81,11 @@ One route file generates all 10 pages, and one layout supplies everything they s
 - **Page text and images:** `src/content/<lang>/<page>.astro`. Each file is plain HTML starting at the page's `<h1>`. The layout wraps it, so it has no `<html>`, `<head>`, menu or footer.
 - **Menu labels, address, email, registered company and charity details:** `src/i18n/ui.ts`.
 - **Page titles and descriptions:** `src/i18n/meta.ts`.
-- **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The Welsh theme overrides them under `html[lang='cy']`, so the layout rules exist once.
+- **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The overrides under `html[lang='cy']` change only the header, menu and footer colours. Text, headings, links and heading underlines are the same in both languages, so the layout rules exist once.
 - **PayPal button (shown in the header):** `src/components/DonateButton.astro` (button ID `LU2XDK2588ZAS`).
-- **Booking and map embeds:** iframes in `src/content/<lang>/bookings.astro`, `location.astro` and `agm.astro`.
+- **Booking, location and AGM embeds:** iframes in `src/content/<lang>/bookings.astro`, `location.astro` and `agm.astro`. Their sizes are classes in `site.css` (`embed-scheduler`, `embed-folder`, `map-embed`), not inline styles.
+- **Home sections:** Capel Curig ("The village") and Funding are sections at the bottom of the Home page, each with its own `id` (`/#capel`, `/#funding`). They are not separate pages.
+- **Two-column layout:** inside a page, wrap text and images in `<div class="col-left">` and `<div class="col-right">`. The columns sit side by side from 760px wide and stack on phones.
 
 ## Editing
 
@@ -77,6 +96,12 @@ Edit the matching file in both `src/content/en/` and `src/content/cy/`. The two 
 ### Change the address, email or menu labels
 
 Edit `src/i18n/ui.ts`. The change appears on every page.
+
+### Style and wording
+
+- Headings use sentence case ("Our community", not "Our Community"). Proper names keep their capitals.
+- Edit both languages together. A Welsh speaker should check any new or changed Welsh wording.
+- Welsh page headings match the Welsh menu label for that page, except the AGM page, which uses the full words as its heading and `CCB` in the menu and tab title.
 
 ### Add or replace an image
 
@@ -90,13 +115,32 @@ Put the file in `public/images/` (or `public/images/photos/`) and refer to it wi
 
 If a content file is missing, `npm run build` fails with `TypeError: Cannot read properties of undefined (reading 'default')` while rendering that page. A missing label or title is not caught by the build, because there is no type-check step, so the page would render with a blank menu entry or title. The route file does not need changes.
 
+### Enlarge an image in a lightbox
+
+Add `data-lightbox="alt text"` to a link that points at the full-size image. Clicking it opens the image in a dialog on the same page, instead of a new tab. The floorplan on the Facilities pages works this way. The script is in `src/layouts/Layout.astro`.
+
 ### Allow a new third-party embed or script
 
 `public/_headers` sets a Content-Security-Policy. Anything loaded from a new domain (an iframe, script, image or API call) is blocked until its origin is added to the relevant directive (`frame-src`, `script-src`, `img-src`, `connect-src`). Check the browser console if an embed shows up blank.
 
 ## Deployment
 
-The site is deployed with **Cloudflare Pages**, connected to this GitHub repository. Cloudflare builds and publishes automatically on each push.
+The site is deployed with **Cloudflare Pages**, connected to this GitHub repository. Cloudflare builds and publishes automatically on each push. There is no separate deploy command and no deployment configuration file in the repository.
+
+### Publishing a change
+
+1. Edit the files and check them with `npm run dev`.
+2. Run `npm run build`. It must finish with no errors, since Cloudflare runs the same command.
+3. Commit and push to `main`.
+4. Cloudflare builds and publishes the site. Watch the build in the Cloudflare Pages dashboard, where it also shows the build log if something fails. Then reload the live site. Browsers cache pages and images, so a hard refresh may be needed.
+
+To check a change before it goes live, push it to a branch other than `main` and open its preview deployment (see below).
+
+### Rolling back
+
+If a bad change goes live, either revert the commit and push (`git revert <commit>`, then `git push`), or redeploy an earlier deployment from the Cloudflare Pages dashboard. Reverting in Git keeps the repository and the live site in step.
+
+### Settings
 
 These are the settings the repository is written for. Confirm them in the Cloudflare Pages project settings (the dashboard is not stored in this repository):
 
@@ -108,7 +152,7 @@ These are the settings the repository is written for. Confirm them in the Cloudf
 | Node version | 22, from `.node-version` |
 
 - A push to `main` updates the live site.
-- A push to any other branch gets a separate preview deployment. Use this to check changes before merging: create a branch, push it, and open the preview URL from the Cloudflare Pages dashboard or the GitHub check.
+- A push to any other branch gets a separate preview deployment at its own URL. Create a branch, push it, and open the preview URL from the Cloudflare Pages dashboard or the GitHub check. Merge to `main` when it looks right.
 - `public/_headers` is applied by Cloudflare Pages. It has no effect in `npm run dev` or `npm run preview`.
 - `dist/` and `node_modules/` are build output and are not committed.
 
