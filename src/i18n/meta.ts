@@ -6,7 +6,7 @@ interface Meta {
 }
 
 const meetingDescription =
-  'Meeting rooms for conference or presentations available in Capel Curig Snowdonia.';
+  'Meeting rooms for conference or presentations available in Capel Curig, Eryri (Snowdonia), near Yr Wyddfa (Snowdon).';
 
 /** Page titles follow the pattern "Capel Curig: <menu label>". */
 export const meta: Record<Lang, Record<PageKey, Meta>> = {
