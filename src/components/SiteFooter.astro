@@ -1,5 +1,5 @@
 ---
-import { address, company, menuPages, pagePath, ui, type Lang } from '../i18n/ui';
+import { address, charity, company, menuPages, pagePath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -29,11 +29,16 @@ const year = new Date().getFullYear();
     </nav>
   </div>
   <div class="footer-legal">
-    <p>
-      {t.footer.copyright} &copy; <span id="year">{year}</span> {company.name}
-      <span class="footer-sep" aria-hidden="true">&middot;</span>
-      {t.footer.companyNumber}
-      <a href={company.url} target="_blank" rel="noopener">{company.number}</a>
-    </p>
+    <div class="footer-legal-inner">
+      <span>{t.footer.copyright} &copy; <span id="year">{year}</span> {company.name}</span>
+      <span>
+        {t.footer.companyNumber}
+        <a href={company.url} target="_blank" rel="noopener">{company.number}</a>
+      </span>
+      <span>
+        {t.footer.charityNumber}
+        <a href={charity.url} target="_blank" rel="noopener">{charity.number}</a>
+      </span>
+    </div>
   </div>
 </footer>

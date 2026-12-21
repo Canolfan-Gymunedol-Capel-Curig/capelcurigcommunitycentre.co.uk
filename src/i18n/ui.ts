@@ -7,8 +7,6 @@ export const menuPages = [
   'facilities',
   'bookings',
   'location',
-  'capel',
-  'funding',
   'agm',
 ] as const;
 export type PageKey = (typeof menuPages)[number];
@@ -16,11 +14,9 @@ export type PageKey = (typeof menuPages)[number];
 /** URL segment of each page. English lives at the root, Welsh under /cy/. */
 const slugs: Record<PageKey, string> = {
   index: '',
-  funding: 'funding',
   facilities: 'facilities',
   bookings: 'bookings',
   location: 'location',
-  capel: 'capel',
   agm: 'agm',
 };
 
@@ -36,30 +32,34 @@ export const ui = {
     code: 'EN',
     menu: {
       index: 'Home',
-      funding: 'Funding',
       facilities: 'Facilities',
       bookings: 'Booking',
       location: 'Location',
-      capel: 'Capel Curig',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
     centreName: 'Capel Curig Community Centre',
-    footer: { copyright: 'Copyright', companyNumber: 'Company number' },
+    footer: {
+      copyright: 'Copyright',
+      companyNumber: 'Company number',
+      charityNumber: 'Registered charity number',
+    },
   },
   cy: {
     name: 'Cymraeg',
     code: 'CY',
     menu: {
       index: 'Hafan',
-      funding: 'Cronfa',
       facilities: 'Cyfleusterau',
       bookings: 'Bwcio',
       location: 'Lleoliad',
-      capel: 'Capel Curig',
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
     centreName: 'Canolfan Gymunedol Capel Curig',
-    footer: { copyright: 'Hawlfraint', companyNumber: 'Rhif cwmni' },
+    footer: {
+      copyright: 'Hawlfraint',
+      companyNumber: 'Rhif cwmni',
+      charityNumber: 'Rhif elusen gofrestredig',
+    },
   },
 } as const;
 
@@ -73,4 +73,10 @@ export const company = {
   name: 'Canolfan Gymunedol Capel Curig Community Centre',
   number: '05012879',
   url: 'https://find-and-update.company-information.service.gov.uk/company/05012879',
+};
+
+/** The registered charity, as listed by the Charity Commission for England and Wales. */
+export const charity = {
+  number: '1103527',
+  url: 'https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/4007611',
 };

@@ -136,9 +136,10 @@ a:hover {
 .header-meta {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 0.75rem;
   width: 100%;
+  text-align: right;
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -245,20 +246,41 @@ a:hover {
 }
 
 /* Content */
-#content {
+#content,
+.page-section {
   display: grid;
-  flex: 1 0 auto;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   column-gap: 3rem;
+}
+
+#content {
+  flex: 1 0 auto;
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
   padding: 2rem var(--gutter) 3rem;
 }
 
-#content > :not(#left-col):not(#right-col) {
+#content > :not(.col-left):not(.col-right),
+.page-section > :not(.col-left):not(.col-right) {
   grid-column: 1 / -1;
+}
+
+/* Sections within a page, such as Capel Curig and Funding on Home. */
+.page-section {
+  margin-top: 4rem;
+  scroll-margin-top: 4.5rem;
+}
+
+#content .page-section > h2 {
+  display: flow-root;
+  margin: 0 0 2rem;
+  padding-bottom: 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  border-bottom: 1px solid var(--rule);
 }
 
 /* Page title. */
@@ -274,13 +296,15 @@ a:hover {
 }
 
 #content h2,
-#content h3 {
+#content h3,
+#content h4 {
   margin: 1.75rem 0 0.75rem;
   line-height: 1.25;
   color: var(--heading);
 }
 
-#content h2 {
+#content h2,
+#content #capel h3 {
   padding-bottom: 0.25rem;
   font-size: 1.5rem;
   border-bottom: 2px solid var(--side);
@@ -290,8 +314,16 @@ a:hover {
   font-size: 1.2rem;
 }
 
-#left-col > :first-child,
-#right-col > :first-child {
+#content h4 {
+  font-size: 1.05rem;
+}
+
+#content #capel h4 {
+  font-size: 1.2rem;
+}
+
+.col-left > :first-child,
+.col-right > :first-child {
   margin-top: 0;
 }
 
@@ -424,26 +456,24 @@ iframe {
   background: rgba(0, 0, 0, 0.25);
 }
 
-.footer-legal p {
+.footer-legal-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
   max-width: var(--max);
   margin: 0 auto;
   padding: 1rem var(--gutter);
   opacity: 0.9;
 }
 
-.footer-sep {
-  margin: 0 0.5em;
-}
-
 /* Tablet and up: two content columns, address and donate button right-aligned. */
 @media (min-width: 760px) {
   .header-meta {
-    align-items: flex-end;
     width: auto;
-    text-align: right;
   }
 
-  #content {
+  #content,
+  .page-section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -458,11 +488,11 @@ iframe {
     text-align: right;
   }
 
-  #left-col {
+  .col-left {
     grid-column: 1;
   }
 
-  #right-col {
+  .col-right {
     grid-column: 2;
   }
 }

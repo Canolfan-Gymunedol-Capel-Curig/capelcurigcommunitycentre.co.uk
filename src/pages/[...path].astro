@@ -7,7 +7,7 @@ import { langs, menuPages, pagePath, type Lang, type PageKey } from '../i18n/ui'
 export const getStaticPaths = (() =>
   langs.flatMap((lang) =>
     menuPages.map((page) => ({
-      // pagePath gives "/", "/funding/", "/cy/", ...; routes take no leading/trailing slash.
+      // pagePath gives "/", "/facilities/", "/cy/", ...; routes take no leading/trailing slash.
       params: { path: pagePath(lang, page).replace(/^\/|\/$/g, '') || undefined },
       props: { lang, page },
     })),
