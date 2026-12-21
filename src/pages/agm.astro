@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { meetingDescription } from '../site';
+---
+
+<Layout lang="en" page="agm" description={meetingDescription}>
+  <h1>Annual general meetings</h1>
+  <iframe
+    src="https://drive.google.com/embeddedfolderview?id=1-12lL70lhv8YKFtUbjL807CaQr_Wj0lB#list"
+    title="Annual general meetings"
+    class="embed-folder" loading="lazy"
+    allowfullscreen></iframe>
+  <p class="embed-fallback">Not loading? <a href="https://drive.google.com/drive/folders/1-12lL70lhv8YKFtUbjL807CaQr_Wj0lB" target="_blank" rel="noopener">Open the folder in Google Drive</a>.</p>
+</Layout>

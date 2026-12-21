@@ -1,7 +1,7 @@
 export const langs = ['en', 'cy'] as const;
 export type Lang = (typeof langs)[number];
 
-/** Pages that appear in the side menu, in menu order. */
+/** Pages that appear in the menu, in menu order. Each key is also the page's URL segment. */
 export const menuPages = [
   'index',
   'facilities',
@@ -11,19 +11,10 @@ export const menuPages = [
 ] as const;
 export type PageKey = (typeof menuPages)[number];
 
-/** URL segment of each page. English lives at the root, Welsh under /cy/. */
-const slugs: Record<PageKey, string> = {
-  index: '',
-  facilities: 'facilities',
-  bookings: 'bookings',
-  location: 'location',
-  agm: 'agm',
-};
-
+/** English lives at the root, Welsh under /cy/. Mirrors the files in src/pages. */
 export function pagePath(lang: Lang, page: PageKey): string {
-  const slug = slugs[page];
   const prefix = lang === 'en' ? '' : `/${lang}`;
-  return slug ? `${prefix}/${slug}/` : `${prefix}/`;
+  return page === 'index' ? `${prefix}/` : `${prefix}/${page}/`;
 }
 
 export const ui = {
@@ -38,6 +29,7 @@ export const ui = {
       agm: 'AGMs',
     } satisfies Record<PageKey, string>,
     backToTop: 'Back to top',
+    close: 'Close',
     centreName: 'Capel Curig Community Centre',
     footer: {
       copyright: 'Copyright',
@@ -56,6 +48,7 @@ export const ui = {
       agm: 'CCB',
     } satisfies Record<PageKey, string>,
     backToTop: "Yn ôl i'r brig",
+    close: 'Cau',
     centreName: 'Canolfan Gymunedol Capel Curig',
     footer: {
       copyright: 'Hawlfraint',
@@ -64,21 +57,3 @@ export const ui = {
     },
   },
 } as const;
-
-export const address = {
-  lines: ['Capel Curig', 'Betws y Coed', 'LL24 0EE'],
-  email: 'gwyb@capelcurigcommunitycentre.co.uk',
-};
-
-/** The registered company that owns the site. Name and number as shown at Companies House. */
-export const company = {
-  name: 'Canolfan Gymunedol Capel Curig Community Centre',
-  number: '05012879',
-  url: 'https://find-and-update.company-information.service.gov.uk/company/05012879',
-};
-
-/** The registered charity, as listed by the Charity Commission for England and Wales. */
-export const charity = {
-  number: '1103527',
-  url: 'https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/4007611',
-};

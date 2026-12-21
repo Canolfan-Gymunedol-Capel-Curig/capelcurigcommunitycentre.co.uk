@@ -1,15 +1,14 @@
 ---
 import DonateButton from './DonateButton.astro';
-import { address, langs, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
+import { langs, pagePath, ui, type Lang, type PageKey } from '../i18n/ui';
+import { address } from '../site';
 
 interface Props {
   lang: Lang;
-  /** Menu page this belongs to; the language switch links to it in the other language. Omit on the 404 page. */
+  /** Menu page this belongs to; the language switch links to it in the other language. Omit on the 404 page, which also drops the address and donate button. */
   page?: PageKey;
-  /** Omit the address and donate button (used by the 404 page). */
-  minimal?: boolean;
 }
-const { lang, page, minimal = false } = Astro.props;
+const { lang, page } = Astro.props;
 const t = ui[lang];
 ---
 
@@ -36,7 +35,7 @@ const t = ui[lang];
       <span class="brand-line" lang="en">Community Centre</span>
     </a>
     {
-      !minimal && (
+      page && (
         <div class="header-meta">
           <address>
             {t.centreName}<br />

@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+
+<Layout lang="en" page="facilities">
+  <h1>Facilities</h1>
+  <div class="col-left">
+    <h3>The largest room...</h3>
+    <p>
+      ...can comfortably accommodate up to sixty five people and the attached
+      plan shows you the room availability and size.
+    </p>
+    <h3>
+      <img src="/images/photos/facilities-01.jpg" alt="" height="220" width="220" />
+    </h3>
+    <p>
+      WiFi is available throughout the building
+    </p>
+    <h3>A unique part....</h3>
+    <p>
+      .. of the Centre is the Mountain Kitchen which is equipped to commercial
+      standards and is available for preparing both refreshments and for micro
+      businesses to develop food based projects.
+    </p>
+    <p>
+      <img src="/images/photos/facilities-05.jpg" alt="" />
+    </p>
+  </div>
+  <div class="col-right">
+    <h3>The floorplan</h3>
+    <a href="/images/rooms-big.gif" target="_blank" rel="noopener" class="floorplan" data-lightbox="The floorplan of Capel Curig Community Centre">
+      <img src="/images/rooms-small.gif" alt="The floorplan of Capel Curig Community Centre" />
+    </a>
+    <a href="/images/rooms-big.gif" target="_blank" rel="noopener" data-lightbox="The floorplan of Capel Curig Community Centre">
+      (click to enlarge) </a><img src="/images/photos/facilities-02.jpg" alt="" height="147" width="220" />
+    <p>
+      Full disabled facilities are available for all visitors together with an
+      adjacent car park.
+    </p>
+    <img src="/images/photos/capel-04.jpg" alt="" height="147" width="220" />
+  </div>
+  <Lightbox slot="end" lang="en" />
+</Layout>

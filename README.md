@@ -25,7 +25,7 @@ npm run dev       # dev server with live reload at http://localhost:4321
 
 Notes:
 
-- There is no test or type-check script. `npm run build` is the check: it fails if a page's content file is missing, but not if a label or title is missing (see "Add a page").
+- There is no test or type-check script. `npm run build` is the check.
 - `npm run dev` and `npm run preview` both ignore `public/_headers`, so an embed that works locally can still be blocked on the live site. See "Allow a new third-party embed or script".
 - To check the Welsh pages, use the EN / CY switch at the top right, or go to `/cy/`.
 
@@ -41,49 +41,28 @@ Every page exists in both languages. English lives at the root and Welsh under `
 | Location | `/location/` | `/cy/location/` |
 | AGMs | `/agm/` | `/cy/agm/` |
 
-One route file generates all 10 pages, and one layout supplies everything they share. Only the body of each page is written per language.
+Each page is a file in `src/pages/`, and the file path is the URL: `src/pages/facilities.astro` is `/facilities/` and `src/pages/cy/facilities.astro` is `/cy/facilities/`. Every page file wraps its content in `src/layouts/Layout.astro`, which supplies the `<head>`, header, menu and footer.
 
 ```text
-.
-├── astro.config.mjs        Site URL (used for canonical and hreflang links)
-├── package.json            Scripts and the single dependency (astro)
-├── tsconfig.json           TypeScript settings for the .astro files
-├── package-lock.json       Lockfile; see "Dependencies" below
-├── .node-version           Node version used by Cloudflare Pages
-├── .gitattributes          Git LFS rules for images
-├── public/                 Copied to the site root unchanged
-│   ├── _headers            Cloudflare headers: CSP, HSTS, Permissions-Policy
-│   └── images/             All images, served at /images/...
-└── src/
-    ├── pages/
-    │   ├── [...path].astro One route; builds every page in both languages
-    │   └── 404.astro       Bilingual "page not found"
-    ├── layouts/
-    │   └── Layout.astro    <html>, <head>, header, menu, footer
-    ├── components/
-    │   ├── SiteHeader.astro  Title band, EN / CY language switch, address block, donate button
-    │   ├── SiteMenu.astro    Menu bar
-    │   ├── BackToTop.astro   Floating back-to-top button, shown once the header scrolls out of view
-    │   ├── SiteFooter.astro  Footer: details, page links, copyright, company and charity numbers
-    │   └── DonateButton.astro  PayPal donate button
-    ├── content/
-    │   ├── en/*.astro      English page bodies, one file per page
-    │   └── cy/*.astro      Welsh page bodies, one file per page
-    ├── i18n/
-    │   ├── ui.ts           Languages, page list, URL paths, menu and header text, address
-    │   └── meta.ts         <title> and meta description for each page and language
-    └── styles/
-        └── site.css        All styling, including the English and Welsh colour themes
+public/                 Copied to the site root unchanged (images, _headers)
+src/
+├── pages/              One file per page and language, plus 404.astro
+├── layouts/Layout.astro  <html>, <head>, header, menu, footer
+├── components/         Header, menu, footer, back-to-top, donate button, lightbox
+├── i18n/ui.ts          Languages, page list, URL paths, menu labels and other UI text
+├── site.ts             Address, email, company and charity details, shared meta description
+└── styles/site.css     All styling, including the English and Welsh colour themes
 ```
 
 ### What lives where
 
-- **Page text and images:** `src/content/<lang>/<page>.astro`. Each file is plain HTML starting at the page's `<h1>`. The layout wraps it, so it has no `<html>`, `<head>`, menu or footer.
-- **Menu labels, address, email, registered company and charity details:** `src/i18n/ui.ts`.
-- **Page titles and descriptions:** `src/i18n/meta.ts`.
-- **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The overrides under `html[lang='cy']` change only the header, menu and footer colours. Text, headings, links and heading underlines are the same in both languages, so the layout rules exist once.
+- **Page text and images:** `src/pages/<page>.astro` (English) and `src/pages/cy/<page>.astro` (Welsh). Each file is the page's HTML inside `<Layout>`, starting at the `<h1>`.
+- **Menu labels and other UI text:** `src/i18n/ui.ts`.
+- **Address, email, registered company and charity details:** `src/site.ts`.
+- **Page titles:** built by the layout as "Capel Curig: " plus the menu label. The English meta description is set with the `description` prop on the pages that have one (Home, Booking, AGMs), using the text in `src/site.ts`.
+- **Colours and layout:** `src/styles/site.css`. The English theme is the default set of CSS variables at the top. The overrides under `html[lang='cy']` change only the header, menu and footer colours.
 - **PayPal button (shown in the header):** `src/components/DonateButton.astro` (button ID `LU2XDK2588ZAS`).
-- **Booking, location and AGM embeds:** iframes in `src/content/<lang>/bookings.astro`, `location.astro` and `agm.astro`. Their sizes are classes in `site.css` (`embed-scheduler`, `embed-folder`, `map-embed`), not inline styles.
+- **Booking, location and AGM embeds:** iframes in the `bookings`, `location` and `agm` pages. Their sizes are classes in `site.css` (`embed-scheduler`, `embed-folder`, `map-embed`).
 - **Home sections:** Capel Curig ("The village") and Funding are sections at the bottom of the Home page, each with its own `id` (`/#capel`, `/#funding`). They are not separate pages.
 - **Two-column layout:** inside a page, wrap text and images in `<div class="col-left">` and `<div class="col-right">`. The columns sit side by side from 760px wide and stack on phones.
 
@@ -91,11 +70,11 @@ One route file generates all 10 pages, and one layout supplies everything they s
 
 ### Change page text
 
-Edit the matching file in both `src/content/en/` and `src/content/cy/`. The two languages are separate files, so a change to one does not update the other.
+Edit the matching file in both `src/pages/` and `src/pages/cy/`. The two languages are separate files, so a change to one does not update the other.
 
 ### Change the address, email or menu labels
 
-Edit `src/i18n/ui.ts`. The change appears on every page.
+Edit `src/site.ts` (address, email, company, charity) or `src/i18n/ui.ts` (menu labels). The change appears on every page.
 
 ### Style and wording
 
@@ -109,15 +88,14 @@ Put the file in `public/images/` (or `public/images/photos/`) and refer to it wi
 
 ### Add a page
 
-1. In `src/i18n/ui.ts`, add the key to `menuPages`, its URL segment to `slugs`, and its label to both `ui.en.menu` and `ui.cy.menu`.
-2. In `src/i18n/meta.ts`, add a title (and optional description) for both languages.
-3. Create `src/content/en/<key>.astro` and `src/content/cy/<key>.astro`, starting each with an `<h1>`.
+1. In `src/i18n/ui.ts`, add the key to `menuPages` (it is also the URL segment) and its label to both `ui.en.menu` and `ui.cy.menu`.
+2. Create `src/pages/<key>.astro` and `src/pages/cy/<key>.astro`. Copy an existing page and change `page="..."` and the content.
 
-If a content file is missing, `npm run build` fails with `TypeError: Cannot read properties of undefined (reading 'default')` while rendering that page. A missing label or title is not caught by the build, because there is no type-check step, so the page would render with a blank menu entry or title. The route file does not need changes.
+The build does not catch a missing menu label, so check the menu and tab title in both languages.
 
 ### Enlarge an image in a lightbox
 
-Add `data-lightbox="alt text"` to a link that points at the full-size image. Clicking it opens the image in a dialog on the same page, instead of a new tab. The floorplan on the Facilities pages works this way. The script is in `src/layouts/Layout.astro`.
+Add `data-lightbox="alt text"` to a link that points at the full-size image. Clicking it opens the image in a dialog on the same page, instead of a new tab. The floorplan on the Facilities pages works this way. Pages that use it include `<Lightbox slot="end" lang="..." />` from `src/components/Lightbox.astro`.
 
 ### Allow a new third-party embed or script
 

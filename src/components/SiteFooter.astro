@@ -1,5 +1,6 @@
 ---
-import { address, charity, company, menuPages, pagePath, ui, type Lang } from '../i18n/ui';
+import { menuPages, pagePath, ui, type Lang } from '../i18n/ui';
+import { address, charity, company } from '../site';
 
 interface Props {
   lang: Lang;
@@ -42,3 +43,8 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  // The footer is built in advance; keep the year current for visitors.
+  document.getElementById('year')!.textContent = String(new Date().getFullYear());
+</script>

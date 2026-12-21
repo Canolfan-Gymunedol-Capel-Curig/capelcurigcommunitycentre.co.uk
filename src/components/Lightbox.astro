@@ -1,0 +1,31 @@
+---
+// Opens any link marked data-lightbox="alt text" in a native <dialog> instead of a new tab.
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<dialog class="lightbox">
+  <img alt="" />
+  <button type="button" aria-label={ui[lang].close}>&times;</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox')!;
+  const image = dialog.querySelector('img')!;
+
+  document.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
+    if (!link) return;
+    event.preventDefault();
+    image.src = link.href;
+    image.alt = link.dataset.lightbox ?? '';
+    dialog.showModal();
+  });
+
+  dialog.addEventListener('click', () => dialog.close());
+</script>
