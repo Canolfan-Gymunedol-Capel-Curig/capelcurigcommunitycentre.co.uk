@@ -95,7 +95,7 @@ The build does not catch a missing menu label, so check the menu and tab title i
 
 ### Enlarge an image in a lightbox
 
-Add `data-lightbox="alt text"` to a link that points at the full-size image. Clicking it opens the image in a dialog on the same page, instead of a new tab. The floorplan on the Facilities pages works this way. Pages that use it include `<Lightbox slot="end" lang="..." />` from `src/components/Lightbox.astro`.
+Add `data-lightbox` to a link that points at the full-size image and contains the thumbnail `<img>`; the thumbnail's `alt` text is reused for the enlarged image. Clicking it opens the image in a dialog on the same page, instead of a new tab. The floorplan on the Facilities pages works this way. Pages that use it include `<Lightbox slot="end" lang="..." />` from `src/components/Lightbox.astro`.
 
 ### Allow a new third-party embed or script
 

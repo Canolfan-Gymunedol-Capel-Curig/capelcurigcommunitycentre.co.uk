@@ -1,5 +1,5 @@
 ---
-// Opens any link marked data-lightbox="alt text" in a native <dialog> instead of a new tab.
+// Opens any link marked data-lightbox in a native <dialog> instead of a new tab. The dialog image reuses the alt text of the <img> inside the link.
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -23,7 +23,7 @@ const { lang } = Astro.props;
     if (!link) return;
     event.preventDefault();
     image.src = link.href;
-    image.alt = link.dataset.lightbox ?? '';
+    image.alt = link.querySelector('img')?.alt ?? '';
     dialog.showModal();
   });
 
