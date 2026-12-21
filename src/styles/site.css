@@ -1,4 +1,6 @@
-/* Theme colours. English and Welsh share all layout rules. */
+/* Theme colours. English and Welsh share all layout rules. Text, headings, links and
+   heading underlines are the same in both languages; only the header, menu and footer
+   colours change under html[lang='cy']. */
 :root {
   --text: #073372;
   --link: #a83535;
@@ -8,6 +10,7 @@
   --title-edge: #0b0b51;
   --side: #d32a2a;
   --side-edge: #a83535;
+  --underline: #d32a2a;
   --heading: #000038;
   --menu-hover-bg: #a83535;
   --menu-hover-edge: #000038;
@@ -21,14 +24,10 @@
 }
 
 html[lang='cy'] {
-  --text: #840000;
-  --link: #073372;
-  --link-visited: #0b0b51;
   --title-bg: #d32a2a;
   --title-edge: #a83535;
   --side: #073372;
   --side-edge: #0b0b51;
-  --heading: #a83535;
   --menu-hover-bg: #0b0b51;
   --menu-hover-edge: #a83535;
   --menu-active-bg: #840000;
@@ -307,7 +306,7 @@ a:hover {
 #content #capel h3 {
   padding-bottom: 0.25rem;
   font-size: 1.5rem;
-  border-bottom: 2px solid var(--side);
+  border-bottom: 2px solid var(--underline);
 }
 
 #content h3 {
@@ -319,7 +318,9 @@ a:hover {
 }
 
 #content #capel h4 {
+  padding-bottom: 0.25rem;
   font-size: 1.2rem;
+  border-bottom: 2px solid var(--underline);
 }
 
 .col-left > :first-child,
@@ -329,6 +330,11 @@ a:hover {
 
 #content p {
   margin: 0 0 1em;
+}
+
+/* Paragraphs spanning the full content width, such as on Location. */
+#content > p {
+  max-width: 70ch;
 }
 
 #content ul {
@@ -387,6 +393,57 @@ iframe {
 .map-embed {
   width: 100%;
   aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 760px) {
+  .map-embed {
+    aspect-ratio: 2 / 1;
+    max-height: 32rem;
+  }
+}
+
+/* Floorplan lightbox: native <dialog>, opened from a[data-lightbox]. */
+a[data-lightbox] {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0;
+  overflow: hidden;
+  background: #2c2c60;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  max-width: 95vw;
+  height: auto;
+  max-height: 95vh;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.6);
+  border: 0;
+  border-radius: 50%;
 }
 
 /* Footer: same band as the header, with details, page links and the legal line. */
